@@ -781,6 +781,30 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .pa-card.blue{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
 .pa-card.butter{background:var(--accent-2-soft);border-color:color-mix(in srgb,var(--accent-2) 60%,transparent)}
 .pa-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+/* "How it works" — tabbed explorer */
+.pa-tabs{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:920px){.pa-tabs{grid-template-columns:minmax(0,1fr)}}
+.pa-tablist{display:flex;flex-direction:column;gap:10px}
+.pa-tab{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;min-height:84px;padding:20px 22px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.pa-tab:hover{border-color:var(--line-strong)}
+.pa-tab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pa-tab .idx{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;color:var(--accent)}
+.pa-tab-t{font-family:var(--f-display);font-stretch:108%;font-weight:700;font-size:18px;line-height:1.2}
+.pa-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pa-tab[aria-selected="true"] .idx{color:inherit;opacity:.8}
+.pa-panels{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(24px,3.4vw,44px)}
+.pa-panel{display:flex;flex-direction:column;gap:22px}
+.pa-panel[hidden]{display:none}
+.pa-panel:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:var(--r-m)}
+.pa-panel h3{font-size:clamp(24px,2.6vw,32px);font-stretch:112%;line-height:1.1;margin:0}
+.pa-panel p{font-size:15.5px;color:var(--ink-2);line-height:1.6;margin:0}
+.pa-panel p.pa-intro{font-size:clamp(16.5px,1.6vw,18.5px);color:var(--ink)}
+.pa-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-top:22px;border-top:1px solid var(--line)}
+.pa-cols > div{display:flex;flex-direction:column;gap:8px}
+.pa-cols .pa-label{margin-top:0}
+.pa-minis{gap:14px;padding-top:0;border-top:0}
+.pa-mini{background:var(--accent-2-soft);border-radius:var(--r-m);padding:20px 22px}
+@media (max-width:640px){.pa-cols{grid-template-columns:minmax(0,1fr)}}
 .pa-num{font-family:var(--f-display);font-stretch:115%;font-weight:700;font-size:clamp(32px,3.6vw,42px);letter-spacing:-0.03em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -844,10 +868,40 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <div class="wrap">
       <div class="sechead">
         <p class="eyebrow">How it works</p>
-        <h2>Partnership Ads: Three Approaches</h2>
-        <p class="lead">Three ways to execute. Same goal: measurable customer acquisition.</p>
+        <h2 id="pa-approaches">Partnership Ads: Three Approaches</h2>
+        <p class="lead">Three ways to run it. One goal: customers you can measure.</p>
       </div>
-      <div class="grid g3"><article class="card pa-card"><div class="body"><span class="idx">/ 01</span><h3>Creator Partnerships + Paid Amplification</h3><p class="pa-label">Approach</p><p>We identify creators aligned with your brand, brief them on your product, and they produce authentic content. That content gets amplified through paid ads (Meta, TikTok, Google).</p><p class="pa-label">What you get</p><p>Authentic creator content + performance tracking. Reach grows, quality audiences convert, and every dollar spent is measured.</p><p class="pa-label">Best for</p><p>Brand awareness, customer acquisition, product launches, scaling profitable channels.</p></div></article><article class="card pa-card"><div class="body"><span class="idx">/ 02</span><h3>User-Generated Content (UGC) Campaigns</h3><p class="pa-label">Approach</p><p>Real customers and micro-creators produce authentic testimonials and product demonstrations. We run these as paid ads across all platforms.</p><p class="pa-label">What you get</p><p>High-volume authentic content at lower cost. Customers trust customer recommendations more than brand claims—conversion rates stay high.</p><p class="pa-label">Best for</p><p>Conversion optimization, testing new creative angles, building social proof, cost-effective scaling.</p></div></article><article class="card pa-card"><div class="body"><span class="idx">/ 03</span><h3>Partnership Ads</h3><p>Leverage creator trust by promoting their content as advertising. Keep the credibility audiences already have while adding performance targeting, measurement, and testing—whether through whitelisting or dark posting.</p><p class="pa-label">Whitelisting</p><p>A post that is already online is promoted using an ad code provided by the creator.</p><p class="pa-label">Darkposting</p><p>A file provided by the creator is promoted without going through a post.</p></div></article></div>
+      <div class="pa-tabs">
+        <div class="pa-tablist" role="tablist" aria-labelledby="pa-approaches">
+          <button type="button" class="pa-tab" role="tab" id="pa-tab-1" aria-controls="pa-panel-1" aria-selected="true"><span class="idx">/ 01</span><span class="pa-tab-t">Creator Partnerships + Paid Amplification</span></button>
+          <button type="button" class="pa-tab" role="tab" id="pa-tab-2" aria-controls="pa-panel-2" aria-selected="false" tabindex="-1"><span class="idx">/ 02</span><span class="pa-tab-t">User-Generated Content (UGC) Campaigns</span></button>
+          <button type="button" class="pa-tab" role="tab" id="pa-tab-3" aria-controls="pa-panel-3" aria-selected="false" tabindex="-1"><span class="idx">/ 03</span><span class="pa-tab-t">Partnership Ads</span></button>
+        </div>
+        <div class="pa-panels">
+          <div class="pa-panel" role="tabpanel" id="pa-panel-1" aria-labelledby="pa-tab-1" tabindex="0">
+            <h3>Creator Partnerships + Paid Amplification</h3>
+            <div class="pa-cols">
+              <div><p class="pa-label">What you get</p><p>Content that feels native to the feed, with every result tracked. Your reach grows, the right audiences convert, and you see exactly what your spend brings back.</p></div>
+              <div><p class="pa-label">Best for</p><p>Brand awareness, customer acquisition, product launches, and scaling channels that already pay off.</p></div>
+            </div>
+          </div>
+          <div class="pa-panel" role="tabpanel" id="pa-panel-2" aria-labelledby="pa-tab-2" tabindex="0" hidden>
+            <h3>User-Generated Content (UGC) Campaigns</h3>
+            <div class="pa-cols">
+              <div><p class="pa-label">What you get</p><p>A steady stream of authentic content at a fraction of the cost. People trust other customers more than brands, so conversion rates hold up.</p></div>
+              <div><p class="pa-label">Best for</p><p>Conversion optimization, testing fresh creative angles, building social proof, and scaling on a budget.</p></div>
+            </div>
+          </div>
+          <div class="pa-panel" role="tabpanel" id="pa-panel-3" aria-labelledby="pa-tab-3" tabindex="0" hidden>
+            <h3>Partnership Ads</h3>
+            <p class="pa-intro">Turn creator trust into advertising. Their content runs as ads, keeping the credibility they’ve earned with their audience while you add performance targeting, measurement and testing—through whitelisting or dark posting.</p>
+            <div class="pa-cols pa-minis">
+              <div class="pa-mini"><p class="pa-label">Whitelisting</p><p>We promote a post that’s already live, using an ad code the creator shares with us.</p></div>
+              <div class="pa-mini"><p class="pa-label">Darkposting</p><p>We promote a file the creator sends us, without it ever appearing on their feed.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -957,6 +1011,33 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   window.addEventListener("scroll", onScroll, {passive:true});
   window.addEventListener("resize", onScroll, {passive:true});
   onScroll();
+
+  /* "How it works" tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.pa-tab'));
+  function select(t, focus){
+    tabs.forEach(function(x){
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(x.getAttribute('aria-controls'));
+      if(panel) panel.hidden = !on;
+    });
+    if(focus) t.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t); });
+    t.addEventListener('keydown', function(e){
+      /* key codes, not key names: the build translates string literals */
+      var c = e.keyCode, n = tabs.length, j = -1;
+      if(c === 39 || c === 40) j = (i + 1) % n;       /* right, down */
+      else if(c === 37 || c === 38) j = (i - 1 + n) % n; /* left, up */
+      else if(c === 36) j = 0;                          /* home */
+      else if(c === 35) j = n - 1;                      /* end */
+      if(j < 0) return;
+      e.preventDefault();
+      select(tabs[j], true);
+    });
+  });
 })();
 </script>
 </body>

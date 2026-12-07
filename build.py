@@ -45,6 +45,7 @@ OG_LOCALE = {'en': 'en_GB', 'fr': 'fr_FR', 'it': 'it_IT', 'de': 'de_DE'}
 # Routes of the single-page app. slug=None means the route's own index page.
 ROUTES = ['home', 'services', 'work', 'about', 'contact', 'blog']
 POST_SLUGS = [
+    'esim-google-ads-strategy',
     'influencer-gifting-strategy-paris-beauty-salon',
     'tiktok-influencer-marketing-paris-expats',
     'creator-led-growth-dtc-playbook-2026',
@@ -55,7 +56,8 @@ POST_SLUGS = [
 ]
 CASE_LASTMOD = '2026-10-22'   # the date the case-study pages were last revised
 CASE_PAGES = ['Forward-College', 'Cuure', 'Radical-Storage', 'Faircado',
-              'Ubigi', 'Manucurist-Paris', 'Jetpac', 'Sova']
+              'Ubigi', 'Manucurist-Paris', 'Jetpac', 'Sova',
+              'esim-google-ads-case-study']
 
 # Plain static pages (no router): the case studies and the Partnership Ads
 # landing pages. Each is localised in place and written under /<lang>/.

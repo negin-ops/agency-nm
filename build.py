@@ -58,7 +58,8 @@ POST_SLUGS = [
 CASE_LASTMOD = '2026-10-22'   # the date the case-study pages were last revised
 CASE_PAGES = ['Forward-College', 'Cuure', 'Radical-Storage', 'Faircado',
               'Ubigi', 'Manucurist-Paris', 'Jetpac', 'Sova',
-              'esim-google-ads-case-study']
+              'esim-google-ads-case-study',
+              'influencer-marketing-case-study-paris-lash-studio']
 
 # Plain static pages (no router): the case studies and the Partnership Ads
 # landing pages. Each is localised in place and written under /<lang>/.

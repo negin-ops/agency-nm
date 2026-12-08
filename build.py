@@ -45,6 +45,7 @@ OG_LOCALE = {'en': 'en_GB', 'fr': 'fr_FR', 'it': 'it_IT', 'de': 'de_DE'}
 # Routes of the single-page app. slug=None means the route's own index page.
 ROUTES = ['home', 'services', 'work', 'about', 'contact', 'blog']
 POST_SLUGS = [
+    'influencer-marketing-italy-organic-nail-polish',
     'esim-google-ads-strategy',
     'influencer-gifting-strategy-paris-beauty-salon',
     'tiktok-influencer-marketing-paris-expats',

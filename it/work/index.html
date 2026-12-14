@@ -471,6 +471,47 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .rail > *{flex:0 0 min(380px,82%);scroll-snap-align:start}
 @media (min-width:1000px){.rail > *{flex:0 0 calc((100% - 28px)/3)}}
 
+/* ============ CASE SLIDER (home): one large case per slide ============ */
+.cs2-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 0 4px}
+.cs2-rail::-webkit-scrollbar{display:none}
+.cs2{flex:0 0 88%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);padding:clamp(22px,3.4vw,44px);background:var(--surface);border:1px solid var(--line);border-radius:28px}
+.cs2-txt{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cs2-eye,.cs2-k{margin:0;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cs2-k{font-size:10.5px;letter-spacing:.14em}
+.cs2-name{margin:0;font-family:var(--f-display);font-weight:800;font-stretch:112%;font-size:clamp(32px,4.2vw,52px);line-height:1;letter-spacing:-.03em}
+.cs2-head{margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.4;color:var(--ink)}
+.cs2-blk{display:flex;flex-direction:column;gap:5px}
+.cs2-t{margin:0;font-size:15px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cs2-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.cs2-l li{position:relative;padding-left:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cs2-l li::before{content:"";position:absolute;left:2px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.cs2-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.cs2-m > div{border-top:2px solid var(--accent);padding-top:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cs2-m b{font-family:var(--f-display);font-weight:800;font-stretch:110%;font-size:clamp(26px,3vw,38px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.cs2-m b.sm{font-size:clamp(18px,1.8vw,22px);line-height:1.15}
+.cs2-m span{font-size:13px;line-height:1.4;color:var(--muted)}
+.cs2-read{align-self:flex-start;margin-top:6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding:6px 0 4px}
+.cs2-read:hover{color:var(--accent)}
+.cs2-viz{min-height:340px;display:flex;align-items:center;justify-content:center;border-radius:22px}
+.cs2-sector{position:absolute;top:18px;left:18px;z-index:1;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink-2)}
+.cs2-logo{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 34px;box-shadow:0 24px 50px -24px rgba(13,16,20,.45);max-width:78%;display:flex;align-items:center;justify-content:center}
+.cs2-logo img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
+.cs2-logo.txt{font-family:var(--f-display);font-weight:800;font-size:26px;color:#0F0F0D}
+.cs2-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.cs2-ctrl{display:flex;align-items:center;gap:12px}
+.cs2-dots{display:flex;align-items:center}
+.cs2-dots button{position:relative;width:16px;height:32px;border:0;padding:0;background:none;cursor:pointer;transition:width .25s ease}
+.cs2-dots button::before{content:"";position:absolute;left:4px;right:4px;top:12px;height:8px;border-radius:999px;background:var(--line-strong);transition:background .25s ease}
+.cs2-dots button[aria-current="true"]{width:34px}
+.cs2-dots button[aria-current="true"]::before{background:var(--accent)}
+.cs2-dots button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+@media (max-width:860px){
+  .cs2{flex-basis:90%;grid-template-columns:minmax(0,1fr)}
+  .cs2-viz{order:-1;min-height:150px;padding:56px 16px 22px}
+  .cs2-logo{padding:16px 22px}.cs2-logo img{max-height:42px}.cs2-logo.txt{font-size:19px}
+}
+@media (max-width:520px){.cs2-m{gap:10px}.cs2-m b{font-size:24px}.cs2-m b.sm{font-size:16px}.cs2-dots button{width:12px}.cs2-dots button[aria-current="true"]{width:26px}}
+
 .case{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);
   padding:16px;display:flex;flex-direction:column;gap:14px;
@@ -914,15 +955,15 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
         <h2>Alcuni dei nostri progetti</h2>
         <p class="lead">Education, travel tech, integratori, second hand, connettività e beauty — ogni programma con i creator, i mercati e i numeri che lo accompagnano.</p>
       </div>
-      <div class="carousel-head">
-        <p class="small">Scorri per vedere di più →</p>
-        <div class="carousel-nav">
+      <div class="cs2-rail" id="home-rail"></div>
+      <div class="cs2-foot">
+        <div class="cs2-ctrl">
           <button class="cbtn" type="button" data-rail="home-rail" data-dir="-1" aria-label="Precedente">←</button>
+          <div class="cs2-dots" id="home-dots"></div>
           <button class="cbtn" type="button" data-rail="home-rail" data-dir="1" aria-label="Successivo">→</button>
         </div>
+        <a class="textlink" href="/it/work" data-nav>Tutti i case study →</a>
       </div>
-      <div class="rail" id="home-rail"></div>
-      <div style="margin-top:24px"><a class="textlink" href="/it/work" data-nav>Tutti i case study →</a></div>
     </div>
   </section>
 
@@ -1811,8 +1852,60 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       '<div class="body" style="display:flex;flex-direction:column;gap:9px;padding:4px"><span class="client">'+c.sector+'</span><h3>'+c.title+'</h3><p>'+c.teaser+'</p></div>'+
       metricsHTML(c)+'</a>';
   }
+  /* home slider: one large case per slide (challenge, approach, key numbers) */
+  function caseBlocks(c){
+    // the challenge/brief is the text block that comes right before the first list block,
+    // and that list block is the approach (works in every language: no heading text test)
+    var bl = c.blocks || [], i;
+    for(i = 0; i < bl.length - 1; i++){
+      if(bl[i].p && bl[i].p.length && bl[i+1].list && bl[i+1].list.length) return [bl[i], bl[i+1]];
+    }
+    return [null, null];
+  }
+  function caseSlide(c,i){
+    var b = caseBlocks(c), ch = b[0], ap = b[1];
+    var logo = caseLogo(c.client,"cs2-logo") || '<span class="cs2-logo txt">'+c.client+'</span>';
+    return '<article class="cs2" aria-roledescription="slide">'+
+      '<div class="cs2-txt">'+
+        '<p class="cs2-eye">Caso cliente</p>'+
+        '<h3 class="cs2-name">'+c.client+'</h3>'+
+        '<p class="cs2-head">'+c.title+'</p>'+
+        (ch ? '<div class="cs2-blk"><p class="cs2-k">'+ch.h+'</p><p class="cs2-t">'+ch.p[0]+'</p></div>' : '')+
+        (ap ? '<div class="cs2-blk"><p class="cs2-k">'+ap.h+'</p><ul class="cs2-l">'+
+              ap.list.slice(0,2).map(function(t){ return '<li>'+t+'</li>'; }).join("")+'</ul></div>' : '')+
+        '<div class="cs2-m">'+c.metrics.map(function(x){
+          return '<div><b'+(String(x[0]).length > 6 ? ' class="sm"' : '')+'>'+x[0]+'</b><span>'+x[1]+'</span></div>';
+        }).join("")+'</div>'+
+        '<a class="cs2-read" href="/it/NMcasestudies/'+(c.page||c.client.replace(/ /g,"-"))+'">Leggi il caso <span aria-hidden="true">→</span></a>'+
+      '</div>'+
+      '<div class="cs2-viz viz'+(i%2?" warm":"")+'"><span class="cs2-sector">'+c.sector+'</span>'+logo+'</div>'+
+    '</article>';
+  }
   set("all-cases", CASES.map(caseCard).join(""));
-  set("home-rail", CASES.map(caseCard).join(""));
+  set("home-rail", CASES.map(caseSlide).join(""));
+  (function(){
+    var rail = el("home-rail"), dots = el("home-dots");
+    if(!rail || !dots) return;
+    dots.innerHTML = CASES.map(function(c,i){
+      return '<button type="button" aria-label="'+c.client+'"'+(i ? '' : ' aria-current="true"')+'></button>';
+    }).join("");
+    var btns = dots.children;
+    function slideW(){ var f = rail.firstElementChild; return f ? f.getBoundingClientRect().width + 20 : 1; }
+    function sync(){
+      var k = Math.round(rail.scrollLeft / slideW()), j;
+      if(rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4) k = btns.length - 1;
+      for(j = 0; j < btns.length; j++){
+        if(j === k) btns[j].setAttribute("aria-current","true"); else btns[j].removeAttribute("aria-current");
+      }
+    }
+    var t;
+    rail.addEventListener("scroll", function(){ clearTimeout(t); t = setTimeout(sync, 80); }, {passive:true});
+    dots.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("button") : null, j;
+      if(!b) return;
+      for(j = 0; j < btns.length; j++){ if(btns[j] === b) rail.scrollTo({left: j * slideW(), behavior:"smooth"}); }
+    });
+  })();
 
   /* carousel arrows */
   document.addEventListener("click", function(e){

@@ -432,6 +432,16 @@ T = {
 # build
 # --------------------------------------------------------------------------
 
+POPUP_TAG = '<script src="/assets/audit-popup.js" defer></script>'
+
+
+def add_popup(doc):
+    """Load the free-audit booking popup (src/assets/audit-popup.js) on every page."""
+    i = doc.rfind('</body>')
+    assert i != -1, 'no </body> to attach the audit popup to'
+    return doc[:i] + POPUP_TAG + '\n' + doc[i:]
+
+
 def render(master, lang, route, slug, title, desc, catalog):
     doc = master
     body, stats = translate(doc, catalog) if lang != 'en' else (doc, {'hit': 0, 'miss': 0})
@@ -461,7 +471,7 @@ def render(master, lang, route, slug, title, desc, catalog):
         body = body.replace(k, v)
     left = re.findall(r'@@\w+@@', body)
     assert not left, 'unreplaced placeholders: %s' % set(left)
-    return body, stats
+    return add_popup(body), stats
 
 
 def write(path, text):
@@ -623,7 +633,7 @@ def render_standalone(src, src_path, lang, catalog):
         doc = doc.replace(crumb, row + crumb, 1)
 
     doc = re.sub(r'<html lang="[^"]*"', '<html lang="%s"' % HTML_LANG[lang], doc, count=1)
-    return doc
+    return add_popup(doc)
 
 
 def load_catalog(lang):
@@ -700,8 +710,9 @@ def main():
 
     # assets shared by every page and language
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    shutil.copyfile(os.path.join(ROOT, 'src/assets/media.js'),
-                    os.path.join(ROOT, 'assets/media.js'))
+    for name in ('media.js', 'audit-popup.js', 'negin-avatar.webp'):
+        shutil.copyfile(os.path.join(ROOT, 'src/assets', name),
+                        os.path.join(ROOT, 'assets', name))
 
     urls = []
     total = {}

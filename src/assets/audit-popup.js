@@ -1,13 +1,13 @@
 /* Free campaign audit popup (Google Ads, Meta Ads, influencer marketing).
-   Shows once the visitor has spent at least 12 seconds on the page AND
-   scrolled 2 times (or 2 screens). Links to the Google Calendar booking page.
+   Shows as soon as the visitor has scrolled 2 times (or 2 screens), with no
+   minimum time on the page. Links to the Google Calendar booking page.
    Added to every page by build.py. Text lives here, in all four languages,
    because assets are not run through the translation catalogues. */
 (function () {
   'use strict';
 
   var BOOKING_URL = 'https://calendar.app.google/R5N6rvQit2iCQBvT7';
-  var MIN_MS = 12000;          // minimum time on page
+  var MIN_MS = 0;              // no minimum time on page
   var MIN_SCROLLS = 2;         // separate scroll gestures...
   var MIN_SCREENS = 2;         // ...or this many screen heights scrolled
   var SNOOZE_DAYS = 3;         // after closing it
@@ -54,7 +54,7 @@
   if (!preview && Date.now() < until) return;            // snoozed or already booked
   if (!preview && get('s', KEY + ':shown')) return;      // once per visit
 
-  // ---- trigger: 12 s on page AND 2 scrolls (or 2 screens) ----
+  // ---- trigger: 2 scrolls (or 2 screens) ----
   var start = Date.now(), gestures = 0, inGesture = false, idle, shown = false, startY = window.scrollY || 0;
   function ready() {
     var far = Math.abs((window.scrollY || 0) - startY) >= MIN_SCREENS * window.innerHeight;

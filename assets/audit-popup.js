@@ -54,7 +54,7 @@
   if (!preview && Date.now() < until) return;            // snoozed or already booked
   if (!preview && get('s', KEY + ':shown')) return;      // once per visit
 
-  // ---- trigger: 12 s on page AND 3 scrolls (or 2 screens) ----
+  // ---- trigger: 12 s on page AND 2 scrolls (or 2 screens) ----
   var start = Date.now(), gestures = 0, inGesture = false, idle, shown = false, startY = window.scrollY || 0;
   function ready() {
     var far = Math.abs((window.scrollY || 0) - startY) >= MIN_SCREENS * window.innerHeight;

@@ -1,4 +1,4 @@
-/* Free strategy audit popup.
+/* Free campaign audit popup (Google Ads, Meta Ads, influencer marketing).
    Shows once the visitor has spent at least 12 seconds on the page AND
    scrolled 3 times (or 2 screens). Links to the Google Calendar booking page.
    Added to every page by build.py. Text lives here, in all four languages,
@@ -15,26 +15,26 @@
   var KEY = 'nm-audit-popup';
 
   var T = {
-    en: { role: 'Co-founder & President', title: 'Free growth strategy audit',
-          body: 'Book a free call. We audit your influencer, paid social and creator strategy and show you your biggest opportunities to grow.',
+    en: { role: 'Growth strategist', title: 'Free Google, Meta & influencer marketing audit',
+          body: 'Book a free call. We audit your Google Ads, Meta Ads and influencer marketing campaigns and show you where your biggest opportunities are.',
           slots: 'Limited audit slots each week', pick: 'Pick a day',
           cta: 'Book your free audit', foot: 'Booking via Google Calendar',
-          close: 'Close', open: 'Book a free strategy audit' },
-    fr: { role: 'Cofondatrice et présidente', title: 'Audit stratégique offert',
-          body: "Réservez un appel gratuit. Nous auditons votre stratégie d'influence, de paid social et de contenus créateurs, et nous vous montrons vos plus grandes opportunités de croissance.",
+          close: 'Close', open: 'Book a free campaign audit' },
+    fr: { role: 'Growth strategist', title: 'Audit offert de vos campagnes Google, Meta et influence',
+          body: "Réservez un appel gratuit. Nous auditons vos campagnes Google Ads, Meta Ads et de marketing d'influence, et nous vous montrons où se trouvent vos plus grandes opportunités.",
           slots: "Créneaux d'audit limités chaque semaine", pick: 'Choisissez un jour',
           cta: 'Réserver mon audit gratuit', foot: 'Réservation via Google Agenda',
-          close: 'Fermer', open: 'Réserver un audit stratégique offert' },
-    it: { role: 'Co-fondatrice e presidente', title: 'Audit strategico gratuito',
-          body: 'Prenota una call gratuita. Analizziamo la vostra strategia di influencer marketing, paid social e contenuti creator e vi mostriamo le opportunità di crescita più grandi.',
+          close: 'Fermer', open: 'Réserver un audit de campagnes offert' },
+    it: { role: 'Growth strategist', title: 'Audit gratuito delle campagne Google, Meta e influencer marketing',
+          body: 'Prenota una call gratuita. Analizziamo le vostre campagne Google Ads, Meta Ads e di influencer marketing e vi mostriamo dove sono le opportunità più grandi.',
           slots: 'Slot per gli audit limitati ogni settimana', pick: 'Scegli un giorno',
           cta: "Prenota l'audit gratuito", foot: 'Prenotazione tramite Google Calendar',
-          close: 'Chiudi', open: 'Prenota un audit strategico gratuito' },
-    de: { role: 'Mitgründerin und Präsidentin', title: 'Kostenloses Strategie-Audit',
-          body: 'Buchen Sie ein kostenloses Gespräch. Wir prüfen Ihre Influencer-, Paid-Social- und Creator-Strategie und zeigen Ihnen Ihre größten Wachstumschancen.',
+          close: 'Chiudi', open: 'Prenota un audit gratuito delle campagne' },
+    de: { role: 'Growth-Strategin', title: 'Kostenloses Audit Ihrer Google-, Meta- und Influencer-Kampagnen',
+          body: 'Buchen Sie ein kostenloses Gespräch. Wir prüfen Ihre Google-Ads-, Meta-Ads- und Influencer-Marketing-Kampagnen und zeigen Ihnen, wo Ihre größten Chancen liegen.',
           slots: 'Begrenzte Audit-Termine pro Woche', pick: 'Tag wählen',
           cta: 'Kostenloses Audit buchen', foot: 'Buchung über Google Kalender',
-          close: 'Schließen', open: 'Kostenloses Strategie-Audit buchen' }
+          close: 'Schließen', open: 'Kostenloses Kampagnen-Audit buchen' }
   };
   var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   if (!T[lang]) lang = 'en';

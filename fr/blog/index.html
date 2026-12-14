@@ -496,6 +496,7 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .cs2-sector{position:absolute;top:18px;left:18px;z-index:1;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink-2)}
 .cs2-logo{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 34px;box-shadow:0 24px 50px -24px rgba(13,16,20,.45);max-width:78%;display:flex;align-items:center;justify-content:center}
 .cs2-logo img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
+.cs2-logo img[src*="finest-lash"]{max-height:96px;border-radius:18px}
 .cs2-logo.txt{font-family:var(--f-display);font-weight:800;font-size:26px;color:#0F0F0D}
 .cs2-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
 .cs2-ctrl{display:flex;align-items:center;gap:12px}
@@ -1485,7 +1486,7 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   ];
 
   var CASES = [
-    {id:"finest-lash-studio",page:"influencer-marketing-case-study-paris-lash-studio",client:"Finest Lash Studio",sector:"Beauté",
+    {id:"finest-lash-studio",page:"influencer-marketing-case-study-paris-lash-studio",client:"Finest Lash Studio",sector:"Beauté",logo:"/assets/case-finest-lash-logo.webp",
      title:"Réservations de rehaussement de cils passées de 2 par semaine à 2 par jour, sans budget publicitaire",
      teaser:"Un studio de cils parisien qui voulait toucher les expats et les internationaux vivant dans la ville, sans budget publicitaire.",
      metrics:[["7x", "Réservations de rehaussement de cils"],["230K", "Vues sur TikTok et Instagram"],["€0", "Dépenses publicitaires"]],
@@ -1519,7 +1520,7 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
          "<b>Les infos pratiques ont transformé les vues en réservations :</b> le prix, l'adresse et « ils parlent anglais » ont fait plus que n'importe quel visuel léché."]},
        {h:"La même méthode pour un institut de beauté parisien",p:["Nous avons mené le même programme pour un institut de beauté parisien, avec des contenus davantage axés sur la consultation et l'expertise de la praticienne. Son agenda est désormais complet lui aussi."]}
      ]},
-    {id:"esim-google-ads",page:"esim-google-ads-case-study",client:"Marque eSIM internationale",sector:"Travel tech",
+    {id:"esim-google-ads",page:"esim-google-ads-case-study",client:"Marque eSIM internationale",sector:"Travel tech",logo:"/assets/case-esim-logo.webp",
      title:"Coût par vente en baisse de 32 % et 2,4 fois plus de retour par euro en 60 jours sur Google Ads",
      teaser:"Une marque eSIM internationale dépensait près de 50 000 € par mois sur Google Ads et récupérait 0,22 € par euro investi. Nous avons reconstruit le compte marché par marché.",
      metrics:[["-32%", "Coût par vente"],["x2.4", "Retour par 1 € dépensé"],["11.8%", "Taux de conversion, contre 8,1 % avant"]],
@@ -1843,10 +1844,16 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     if(!m || !m.logo) return "";
     return '<span class="'+cls+'"><img src="'+m.logo+'" alt="'+m.n+'" loading="lazy"></span>';
   }
+  /* a case can carry its own logo file (c.logo) for clients not in CLIENTS;
+     its alt stays empty so an anonymised client is not named */
+  function caseImg(c, cls){
+    if(c.logo) return '<span class="'+cls+'"><img src="'+c.logo+'" alt="" loading="lazy"></span>';
+    return caseLogo(c.client, cls);
+  }
   function caseCard(c,i){
     return '<a class="case" style="color:inherit;text-decoration:none" href="/fr/NMcasestudies/'+(c.page||c.client.replace(/ /g,"-"))+'">'+
       '<div class="viz'+(i%2?" warm":"")+'">'+
-        (caseLogo(c.client,"case-logo") ||
+        (caseImg(c,"case-logo") ||
          '<span class="svc-ico" style="font-size:10px;letter-spacing:.08em;width:auto;padding:0 12px;border-radius:999px">'+c.client+'</span>')+
       '</div>'+
       '<div class="body" style="display:flex;flex-direction:column;gap:9px;padding:4px"><span class="client">'+c.sector+'</span><h3>'+c.title+'</h3><p>'+c.teaser+'</p></div>'+
@@ -1864,7 +1871,7 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
   function caseSlide(c,i){
     var b = caseBlocks(c), ch = b[0], ap = b[1];
-    var logo = caseLogo(c.client,"cs2-logo") || '<span class="cs2-logo txt">'+c.client+'</span>';
+    var logo = caseImg(c,"cs2-logo") || '<span class="cs2-logo txt">'+c.client+'</span>';
     return '<article class="cs2" aria-roledescription="slide">'+
       '<div class="cs2-txt">'+
         '<p class="cs2-eye">Cas client</p>'+

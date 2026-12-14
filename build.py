@@ -710,7 +710,8 @@ def main():
 
     # assets shared by every page and language
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for name in ('media.js', 'audit-popup.js', 'negin-avatar.webp'):
+    for name in ('media.js', 'audit-popup.js', 'negin-avatar.webp', 'case-esim-logo.webp',
+                 'case-finest-lash-logo.webp'):
         shutil.copyfile(os.path.join(ROOT, 'src/assets', name),
                         os.path.join(ROOT, 'assets', name))
 

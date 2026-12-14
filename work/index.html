@@ -496,6 +496,7 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .cs2-sector{position:absolute;top:18px;left:18px;z-index:1;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink-2)}
 .cs2-logo{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 34px;box-shadow:0 24px 50px -24px rgba(13,16,20,.45);max-width:78%;display:flex;align-items:center;justify-content:center}
 .cs2-logo img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
+.cs2-logo img[src*="finest-lash"]{max-height:96px;border-radius:18px}
 .cs2-logo.txt{font-family:var(--f-display);font-weight:800;font-size:26px;color:#0F0F0D}
 .cs2-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
 .cs2-ctrl{display:flex;align-items:center;gap:12px}
@@ -1485,7 +1486,7 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   ];
 
   var CASES = [
-    {id:"finest-lash-studio",page:"influencer-marketing-case-study-paris-lash-studio",client:"Finest Lash Studio",sector:"Beauty",
+    {id:"finest-lash-studio",page:"influencer-marketing-case-study-paris-lash-studio",client:"Finest Lash Studio",sector:"Beauty",logo:"/assets/case-finest-lash-logo.webp",
      title:"Lash lift bookings from 2 a week to 2 a day, with zero ad spend",
      teaser:"A Paris lash studio that wanted to reach the expats and internationals living in the city, without an ad budget.",
      metrics:[["7x", "Lash lift bookings"],["230K", "Views on TikTok and Instagram"],["€0", "Ad spend"]],
@@ -1519,7 +1520,7 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
          "<b>Practical details turned views into bookings:</b> price, location and “they speak English” did more than any polished visual."]},
        {h:"The same playbook for a Paris beauty clinic",p:["We ran the same programme for a Paris beauty clinic, with content focused more on the consultation and the practitioner's expertise. Its calendar is now fully booked too."]}
      ]},
-    {id:"esim-google-ads",page:"esim-google-ads-case-study",client:"Global eSIM brand",sector:"Travel tech",
+    {id:"esim-google-ads",page:"esim-google-ads-case-study",client:"Global eSIM brand",sector:"Travel tech",logo:"/assets/case-esim-logo.webp",
      title:"Cost per sale down 32% and 2.4x more return per euro in 60 days on Google Ads",
      teaser:"A global eSIM brand was spending close to €50,000 a month on Google Ads and getting €0.22 back per euro. We rebuilt the account market by market.",
      metrics:[["-32%", "Cost per sale"],["x2.4", "Return per €1 spent"],["11.8%", "Conversion rate, up from 8.1%"]],
@@ -1843,10 +1844,16 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     if(!m || !m.logo) return "";
     return '<span class="'+cls+'"><img src="'+m.logo+'" alt="'+m.n+'" loading="lazy"></span>';
   }
+  /* a case can carry its own logo file (c.logo) for clients not in CLIENTS;
+     its alt stays empty so an anonymised client is not named */
+  function caseImg(c, cls){
+    if(c.logo) return '<span class="'+cls+'"><img src="'+c.logo+'" alt="" loading="lazy"></span>';
+    return caseLogo(c.client, cls);
+  }
   function caseCard(c,i){
     return '<a class="case" style="color:inherit;text-decoration:none" href="/NMcasestudies/'+(c.page||c.client.replace(/ /g,"-"))+'">'+
       '<div class="viz'+(i%2?" warm":"")+'">'+
-        (caseLogo(c.client,"case-logo") ||
+        (caseImg(c,"case-logo") ||
          '<span class="svc-ico" style="font-size:10px;letter-spacing:.08em;width:auto;padding:0 12px;border-radius:999px">'+c.client+'</span>')+
       '</div>'+
       '<div class="body" style="display:flex;flex-direction:column;gap:9px;padding:4px"><span class="client">'+c.sector+'</span><h3>'+c.title+'</h3><p>'+c.teaser+'</p></div>'+
@@ -1864,7 +1871,7 @@ a.card-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
   function caseSlide(c,i){
     var b = caseBlocks(c), ch = b[0], ap = b[1];
-    var logo = caseLogo(c.client,"cs2-logo") || '<span class="cs2-logo txt">'+c.client+'</span>';
+    var logo = caseImg(c,"cs2-logo") || '<span class="cs2-logo txt">'+c.client+'</span>';
     return '<article class="cs2" aria-roledescription="slide">'+
       '<div class="cs2-txt">'+
         '<p class="cs2-eye">Client case</p>'+
